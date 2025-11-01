@@ -15,6 +15,12 @@ public class FormPenghitungKata extends javax.swing.JFrame {
         initComponents();
         setTitle("Aplikasi Penghitung Kata - Aisyah Indriani");
         setLocationRelativeTo(null);
+
+        lblKata.setText("0");
+        lblKarakter.setText("0");
+        lblKalimat.setText("0");
+        lblParagraf.setText("0");
+        txtHasilCari.setText("-");
     }
 
     /**
@@ -413,24 +419,28 @@ public class FormPenghitungKata extends javax.swing.JFrame {
     private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
         txtInputText.setText("");
         txtCari.setText("");
-        txtHasilCari.setText("");
+        txtHasilCari.setText("-");
         lblKata.setText("0");
         lblKarakter.setText("0");
         lblKalimat.setText("0");
-        lblParagraf.setText("0");        // TODO add your handling code here:
+        lblParagraf.setText("0");       // TODO add your handling code here:
     }//GEN-LAST:event_btnResetActionPerformed
 
     private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
         String teks = txtInputText.getText();
         String kataDicari = txtCari.getText();
 
-        if (kataDicari.isEmpty()) {
+        if (kataDicari == null) kataDicari = "";
+        kataDicari = kataDicari.trim();
+
+        if (kataDicari.isEmpty() || kataDicari.equalsIgnoreCase("Cari...")) {
             JOptionPane.showMessageDialog(this, "Masukkan kata yang ingin dicari terlebih dahulu!");
             return;
         }
 
         int jumlah = cariKata(teks, kataDicari);
-        txtHasilCari.setText("Kata '" + kataDicari + "' muncul sebanyak " + jumlah + " kali");  // TODO add your handling code here:
+        txtHasilCari.setText("Kata '" + kataDicari + "' muncul sebanyak " + jumlah + " kali");
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnCariActionPerformed
 
     /**
@@ -442,6 +452,25 @@ public class FormPenghitungKata extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(FormPenghitungKata.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(FormPenghitungKata.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(FormPenghitungKata.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(FormPenghitungKata.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -505,26 +534,36 @@ public class FormPenghitungKata extends javax.swing.JFrame {
     }
 
     private int hitungKarakter(String teks) {
+        if (teks == null) return 0;
         return teks.length(); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     private int hitungKalimat(String teks) {
         if (teks == null || teks.trim().isEmpty()) return 0;
         String[] kalimat = teks.split("[.!?]+");
-        return kalimat.length; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        // handle case where split produces empty entry
+        int count = 0;
+        for (String k : kalimat) {
+            if (!k.trim().isEmpty()) count++;
+        }
+        return count; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     private int hitungParagraf(String teks) {
         if (teks == null || teks.trim().isEmpty()) return 0;
         String[] paragraf = teks.trim().split("\\n+");
-        return paragraf.length; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        int count = 0;
+        for (String p : paragraf) {
+            if (!p.trim().isEmpty()) count++;
+        }
+        return count; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     private int cariKata(String teks, String kataDicari) {
-        if (teks == null || kata == null || kata.trim().isEmpty()) return 0;
+        if (teks == null || kataDicari == null || kataDicari.trim().isEmpty()) return 0;
         int count = 0;
         for (String w : teks.split("\\s+")) {
-            if (w.equalsIgnoreCase(kata)) count++;
+            if (w.equalsIgnoreCase(kataDicari)) count++;
         }
         return count; // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
