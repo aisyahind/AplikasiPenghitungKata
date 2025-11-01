@@ -13,14 +13,37 @@ public class FormPenghitungKata extends javax.swing.JFrame {
      */
     public FormPenghitungKata() {
         initComponents();
-        setTitle("Aplikasi Penghitung Kata - Aisyah Indriani");
-        setLocationRelativeTo(null);
+    setTitle("Aplikasi Penghitung Kata - Aisyah Indriani");
+    setLocationRelativeTo(null);
 
-        lblKata.setText("0");
-        lblKarakter.setText("0");
-        lblKalimat.setText("0");
-        lblParagraf.setText("0");
-        txtHasilCari.setText("-");
+    // Inisialisasi nilai awal label hasil
+    lblKata.setText("0");
+    lblKarakter.setText("0");
+    lblKalimat.setText("0");
+    lblParagraf.setText("0");
+    txtHasilCari.setText("-");
+
+    // Placeholder "Cari..." di txtCari
+    txtCari.setText("Cari...");
+    txtCari.setForeground(new java.awt.Color(153, 153, 153)); // warna abu placeholder
+
+    txtCari.addFocusListener(new java.awt.event.FocusAdapter() {
+        @Override
+        public void focusGained(java.awt.event.FocusEvent e) {
+            if (txtCari.getText().equals("Cari...")) {
+                txtCari.setText("");
+                txtCari.setForeground(new java.awt.Color(0, 0, 0)); // ubah ke hitam saat diketik
+            }
+        }
+
+        @Override
+        public void focusLost(java.awt.event.FocusEvent e) {
+            if (txtCari.getText().isEmpty()) {
+                txtCari.setText("Cari...");
+                txtCari.setForeground(new java.awt.Color(153, 153, 153)); // kembali abu-abu
+            }
+        }
+    });
     }
 
     /**
@@ -147,7 +170,7 @@ public class FormPenghitungKata extends javax.swing.JFrame {
             }
         });
 
-        txtCari.setText("Cari...");
+        txtCari.setToolTipText("");
 
         txtHasilCari.setBackground(new java.awt.Color(248, 250, 180));
 
@@ -203,6 +226,7 @@ public class FormPenghitungKata extends javax.swing.JFrame {
 
         lblKata.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblKata.setForeground(new java.awt.Color(255, 255, 255));
+        lblKata.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -225,6 +249,7 @@ public class FormPenghitungKata extends javax.swing.JFrame {
 
         lblKarakter.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblKarakter.setForeground(new java.awt.Color(255, 255, 255));
+        lblKarakter.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
@@ -247,6 +272,7 @@ public class FormPenghitungKata extends javax.swing.JFrame {
 
         lblKalimat.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblKalimat.setForeground(new java.awt.Color(255, 255, 255));
+        lblKalimat.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -269,6 +295,7 @@ public class FormPenghitungKata extends javax.swing.JFrame {
 
         lblParagraf.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblParagraf.setForeground(new java.awt.Color(255, 255, 255));
+        lblParagraf.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
         jPanel9.setLayout(jPanel9Layout);
